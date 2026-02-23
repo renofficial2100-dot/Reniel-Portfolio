@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reniel Tabora | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --text:#fff;
+  --card:rgba(255,255,255,.08);
+}
+.light{
+  --text:#111;
+  --card:rgba(255,255,255,.9);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(270deg,#0f2027,#203a43,#2c5364);
+  background-size:600% 600%;
+  animation:bg 15s infinite;
+  color:var(--text);
+  overflow:hidden;
+}
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* floating lights */
+.lightfx{
+  position:absolute;
+  width:320px;height:320px;
+  background:radial-gradient(circle,rgba(0,255,255,.4),transparent 70%);
+  filter:blur(70px);
+  animation:float 8s infinite alternate;
+}
+.lightfx.two{
+  background:radial-gradient(circle,rgba(255,0,255,.35),transparent 70%);
+  bottom:5%;right:5%;
+  animation-delay:3s;
+}
+@keyframes float{to{transform:translateY(-50px)}}
+
+/* toggle */
+.toggle{
+  position:absolute;
+  top:20px;right:20px;
+  padding:8px 14px;
+  border-radius:20px;
+  background:rgba(255,255,255,.25);
+  cursor:pointer;
+  font-size:13px;
+}
+
+/* rainbow border */
+.wrapper{
+  position:relative;
+  border-radius:28px;
+}
+.wrapper::before{
+  content:'';
+  position:absolute;
+  inset:-4px;
+  border-radius:30px;
+  background:linear-gradient(45deg,red,orange,yellow,green,cyan,blue,violet,red);
+  background-size:400%;
+  filter:blur(8px);
+  z-index:-1;
+  animation:rainbow 5s linear infinite;
+}
+@keyframes rainbow{
+  0%{background-position:0%}
+  100%{background-position:400%}
+}
+
+.container{
+  width:390px;
+  padding:28px;
+  border-radius:26px;
+  background:var(--card);
+  backdrop-filter:blur(18px);
+  box-shadow:0 30px 70px rgba(0,0,0,.6);
+  transform:perspective(1000px) rotateX(6deg);
+}
+
+/* profile */
+.profile-img{
+  width:130px;height:130px;
+  border-radius:50%;
+  display:block;
+  margin:0 auto;
+  border:4px solid rgba(255,255,255,.45);
+  animation:avatarFloat 3.5s ease-in-out infinite;
+}
+@keyframes avatarFloat{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+  100%{transform:translateY(0)}
+}
+
+/* typing name */
+.name{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  margin-top:16px;
+}
+#typedName{
+  font-size:23px;
+  font-weight:600;
+  border-right:2px solid currentColor;
+  padding-right:4px;
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,50%,100%{border-color:transparent}
+  25%,75%{border-color:currentColor}
+}
+
+.verify{
+  width:20px;height:20px;
+  border-radius:50%;
+  background:#1da1f2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 0 10px #1da1f2;
+}
+
+.info{text-align:center;font-size:14px;opacity:.9}
+
+.description{
+  margin-top:14px;
+  padding:12px;
+  text-align:center;
+  font-size:14px;
+  border-radius:14px;
+  background:rgba(255,255,255,.14);
+}
+
+.time{text-align:center;margin:18px 0;font-weight:600}
+
+.btn{
+  margin:10px auto 0;
+  display:block;
+  padding:10px 22px;
+  border-radius:20px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  background:linear-gradient(90deg,#00f2fe,#4facfe,#43e97b);
+}
+
+/* platforms */
+.platforms{
+  display:flex;
+  justify-content:space-around;
+  margin-top:18px;
+  font-size:13px;
+}
+.platforms a{
+  text-decoration:none;
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:12px;
+  background:rgba(255,255,255,.22);
+}
+
+/* modal */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+.modal-content{
+  width:320px;
+  padding:20px;
+  border-radius:22px;
+  background:#111;
+  color:#fff;
+  position:relative;
+}
+.modal-content::before{
+  content:'';
+  position:absolute;
+  inset:-3px;
+  border-radius:24px;
+  background:linear-gradient(45deg,red,orange,yellow,green,cyan,blue,violet,red);
+  background-size:400%;
+  filter:blur(6px);
+  z-index:-1;
+  animation:rainbow 4s linear infinite;
+}
+.close{
+  position:absolute;
+  top:10px;right:14px;
+  cursor:pointer;
+}
+.skill{margin-bottom:10px}
+.bar{height:8px;border-radius:10px;background:#333}
+.fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#ff00cc,#00ff99)}
+
+.social a{
+  display:block;
+  margin:8px 0;
+  padding:10px;
+  border-radius:12px;
+  text-align:center;
+  color:#fff;
+  text-decoration:none;
+  background:rgba(255,255,255,.15);
+}
+</style>
+</head>
+
+<body>
+<div class="lightfx"></div>
+<div class="lightfx two"></div>
+
+<div class="toggle" onclick="toggleMode()">🌗 Mode</div>
+
+<div class="wrapper">
+<div class="container">
+
+<img src="https://img.sanishtech.com/u/5eef3fa4669bfe5a6243300feb999e05.jpg" class="profile-img">
+
+<div class="name">
+  <div id="typedName"></div>
+  <div class="verify">✓</div>
+</div>
+
+<p class="info">19 years old • Philippines</p>
+
+<div class="description">
+ Programmer & Modder (2022–2026)<br>
+🎬 Video Editor
+</div>
+
+<div class="time" id="phTime"></div>
+
+<button class="btn" onclick="openSkills()">View Skills</button>
+<button class="btn" onclick="openSocial()">View Social</button>
+
+<div class="platforms">
+<a href="https://github.com" target="_blank">GitHub</a>
+<a href="https://vercel.com" target="_blank">Vercel</a>
+<a href="https://render.com" target="_blank">Render</a>
+<a href="https://www.netlify.com" target="_blank">Netlify</a>
+</div>
+
+</div>
+</div>
+
+<!-- SKILLS MODAL -->
+<div class="modal" id="skillsModal">
+<div class="modal-content">
+<div class="close" onclick="closeSkills()">✕</div>
+<div class="skill">HTML 90%<div class="bar"><div class="fill" style="width:90%"></div></div></div>
+<div class="skill">CSS 85%<div class="bar"><div class="fill" style="width:85%"></div></div></div>
+<div class="skill">Python 75%<div class="bar"><div class="fill" style="width:75%"></div></div></div>
+<div class="skill">Java 70%<div class="bar"><div class="fill" style="width:70%"></div></div></div>
+</div>
+</div>
+
+<!-- SOCIAL MODAL -->
+<div class="modal" id="socialModal">
+<div class="modal-content social">
+<div class="close" onclick="closeSocial()">✕</div>
+<a href="https://www.facebook.com/rrreeeennnn" target="_blank">Facebook</a>
+<a href="https://pin.it/2WhNa7xek" target="_blank">Pinterest</a>
+<a href="https://t.me/ashley921" target="_blank">Telegram</a>
+</div>
+</div>
+
+<script>
+function updatePHTime(){
+  phTime.innerHTML=new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'});
+}
+setInterval(updatePHTime,1000);updatePHTime();
+
+function toggleMode(){document.body.classList.toggle('light')}
+
+function openSkills(){skillsModal.style.display='flex'}
+function closeSkills(){skillsModal.style.display='none'}
+
+function openSocial(){socialModal.style.display='flex'}
+function closeSocial(){socialModal.style.display='none'}
+
+const text="Reniel Tabora";let i=0;
+(function type(){
+  if(i<text.length){
+    typedName.innerHTML+=text[i++];
+    setTimeout(type,120);
+  }
+})();
+</script>
+</body>
+</html>
